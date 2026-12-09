@@ -78,7 +78,7 @@ async function sendPasswordReset(email, token) {
   link.hash = "token=" + token;
   await sendMessage({
     to: email,
-    subject: "Đặt lại mật khẩu cửa hàng kem đánh răng",
+    subject: "Đặt lại mật khẩu US Buy",
     text: ["Bạn đã yêu cầu đặt lại mật khẩu.", "Mở liên kết dưới đây trong 30 phút để chọn mật khẩu mới.",
       link.href, "Nếu bạn không yêu cầu, hãy bỏ qua email này."].join("\n\n"),
     messageKey: "password-reset:" + createHash("sha256").update(token).digest("hex")

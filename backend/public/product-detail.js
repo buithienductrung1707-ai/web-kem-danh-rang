@@ -128,7 +128,7 @@
     errorPanel.hidden = false;
     get("detail-error-title").textContent = title;
     get("detail-error-message").textContent = message;
-    document.title = title + " — Cửa hàng kem đánh răng";
+    document.title = title + " — US Buy";
     retry.hidden = !canRetry;
     retry.disabled = false;
     get("detail-error-cart").hidden = true;
@@ -236,7 +236,7 @@
       categoryLink.href = typeof product.categorySlug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.categorySlug)
         ? "/danh-muc.html?danh-muc=" + encodeURIComponent(product.categorySlug) : "/danh-muc.html";
     }
-    document.title = product.name + " — Cửa hàng kem đánh răng";
+    document.title = product.name + " — US Buy";
     document.querySelector('meta[name="description"]').content =
       (product.description.trim() || "Xem thông tin và giá bán " + product.name + " tại cửa hàng.").replace(/\s+/g, " ").slice(0, 160);
     let canonical = document.querySelector('link[rel="canonical"]');

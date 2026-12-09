@@ -37,7 +37,7 @@
     document.getElementById("workspace-breadcrumb-current").textContent = title;
     document.getElementById("workspace-cart-breadcrumb").hidden = currentView !== "checkout";
     document.getElementById("workspace-cart-separator").hidden = currentView !== "checkout";
-    if (visible) document.title = title + " — Cửa hàng kem đánh răng";
+    if (visible) document.title = title + " — US Buy";
     for (const link of dashboard.querySelectorAll("[data-account-view]")) {
       const active = link.dataset.accountView === (currentView === "checkout" ? "cart" : currentView);
       if (active) link.setAttribute("aria-current", "page");

@@ -27,6 +27,11 @@ const restoreStock = db.prepare(`
   WHERE id = ? AND stock_quantity <= ? AND revision < ?
   RETURNING id
 `);
+const restoreArchivedStock = db.prepare(`
+  UPDATE us_buy_previous_products SET stock_quantity = stock_quantity + ?, revision = revision + 1
+  WHERE id = ? AND stock_quantity <= ? AND revision < ?
+  RETURNING id
+`);
 const reservedItemsQuery = db.prepare(`
   SELECT product_id, reserved_quantity FROM order_items
   WHERE order_id = ? AND reserved_quantity > 0 ORDER BY product_id
@@ -297,9 +302,10 @@ function changeOrderStatus(id, expectedStatus, targetStatus, adminId) {
 
 function restoreReservedStock(orderId) {
   for (const item of reservedItemsQuery.all(orderId)) {
+    const args = [item.reserved_quantity, item.product_id,
+      Number.MAX_SAFE_INTEGER - item.reserved_quantity, Number.MAX_SAFE_INTEGER];
     if (!Number.isSafeInteger(item.reserved_quantity) ||
-      !restoreStock.get(item.reserved_quantity, item.product_id,
-        Number.MAX_SAFE_INTEGER - item.reserved_quantity, Number.MAX_SAFE_INTEGER)) {
+      (!restoreStock.get(...args) && !restoreArchivedStock.get(...args))) {
       return false;
     }
   }

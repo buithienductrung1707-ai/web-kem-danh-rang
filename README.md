@@ -1,4 +1,4 @@
-# Website bán kem đánh răng
+# US Buy — Cửa hàng sản phẩm nha khoa
 
 Website bán hàng bằng tiếng Việt, gồm cửa hàng cho khách và trang quản trị. Frontend dùng HTML, CSS và JavaScript. Backend dùng Node.js, Express và SQLite, đồng thời phục vụ các trang web từ cùng một địa chỉ.
 
@@ -10,8 +10,8 @@ Website bán hàng bằng tiếng Việt, gồm cửa hàng cho khách và trang
 | Kem đánh răng | [Xem sản phẩm](https://web-kem-danh-rang.buithienductrung1707.workers.dev/danh-muc.html?danh-muc=kem-danh-rang) |
 | Bàn chải đánh răng | [Xem danh mục bàn chải](https://web-kem-danh-rang.buithienductrung1707.workers.dev/danh-muc.html?danh-muc=ban-chai-danh-rang) |
 | Danh mục sản phẩm | [Mở danh mục](https://web-kem-danh-rang.buithienductrung1707.workers.dev/danh-muc.html) |
-| Chi tiết Sensodyne | [Xem Sensodyne](https://web-kem-danh-rang.buithienductrung1707.workers.dev/chi-tiet-san-pham.html?id=1) |
-| Chi tiết Crest | [Xem Crest](https://web-kem-danh-rang.buithienductrung1707.workers.dev/chi-tiet-san-pham.html?id=2) |
+| Crest Arctic Fresh | [Xem Arctic Fresh](https://web-kem-danh-rang.buithienductrung1707.workers.dev/chi-tiet-san-pham.html?id=6) |
+| Crest Brilliant Mint | [Xem Brilliant Mint](https://web-kem-danh-rang.buithienductrung1707.workers.dev/chi-tiet-san-pham.html?id=7) |
 | Giỏ hàng | [Mở giỏ hàng](https://web-kem-danh-rang.buithienductrung1707.workers.dev/dang-nhap.html?view=cart) |
 | Xác nhận mua hàng | [Kiểm tra đơn hàng](https://web-kem-danh-rang.buithienductrung1707.workers.dev/dang-nhap.html?view=checkout) |
 | Đăng ký | [Tạo tài khoản](https://web-kem-danh-rang.buithienductrung1707.workers.dev/dang-ky.html) |
@@ -224,7 +224,7 @@ Sau khi lưu và bật hiển thị, dùng liên kết xem trang sản phẩm đ
 
 Khi báo thông tin đã thay đổi hoặc kết quả lưu chưa xác nhận, bấm **Tải lại sản phẩm** để kiểm tra dữ liệu hiện tại trước khi chỉnh tiếp.
 
-Hai sản phẩm Sensodyne và Crest có sẵn mô tả demo cùng thông số thương hiệu, danh mục. Admin có thể thay nội dung demo bằng thông tin từ bao bì và bổ sung ảnh thực tế.
+US Buy bán lẻ bốn loại Crest 3D White gồm Advanced Arctic Fresh, Whitening Brilliant Mint, Advanced Radiant Mint và Brilliance Vibrant Peppermint. Giá khởi tạo là 155.000 ₫ mỗi tuýp. Ảnh hộp minh họa bao bì gốc. Quản trị viên có thể sửa giá, ảnh, thông số và bật theo dõi tồn kho cho từng loại trong mục Sản phẩm. Lần khởi động đầu tiên sau cập nhật lưu trữ các sản phẩm cũ và đánh giá liên quan, giữ nguyên lịch sử đơn hàng. Các lần khởi động sau giữ nguyên thay đổi của quản trị viên.
 
 ### Quảng cáo
 

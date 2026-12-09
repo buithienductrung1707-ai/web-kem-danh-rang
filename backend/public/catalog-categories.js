@@ -181,7 +181,7 @@
     if (!document.body.classList.contains("category-page")) return;
     const category = isCategoryPage ? currentCategory(items) : null;
     const name = isCategoryPage ? category?.name || "Danh mục chưa khả dụng" : "Danh mục sản phẩm";
-    document.title = name + " — Cửa hàng kem đánh răng";
+    document.title = name + " — US Buy";
     const intro = document.getElementById("category-intro");
     if (intro) intro.hidden = !isCategoryPage;
     const title = document.getElementById("category-title");

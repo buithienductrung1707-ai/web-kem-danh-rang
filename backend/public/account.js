@@ -205,7 +205,7 @@
     if (pageTitle) {
       const title = account ? "Tài khoản" : (registerForm ? "Đăng ký" : "Đăng nhập");
       pageTitle.textContent = title;
-      document.title = title + " — Cửa hàng kem đánh răng";
+      document.title = title + " — US Buy";
     }
     if (signedInPanel) signedInPanel.hidden = account === null;
     dashboard?.render(account);
