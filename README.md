@@ -8,7 +8,6 @@ Website bán hàng bằng tiếng Việt, gồm cửa hàng cho khách và trang
 | --- | --- |
 | Trang chủ | [Mở trang chủ](https://web-kem-danh-rang.buithienductrung1707.workers.dev/) |
 | Kem đánh răng | [Xem sản phẩm](https://web-kem-danh-rang.buithienductrung1707.workers.dev/danh-muc.html?danh-muc=kem-danh-rang) |
-| Bàn chải đánh răng | [Xem danh mục bàn chải](https://web-kem-danh-rang.buithienductrung1707.workers.dev/danh-muc.html?danh-muc=ban-chai-danh-rang) |
 | Danh mục sản phẩm | [Mở danh mục](https://web-kem-danh-rang.buithienductrung1707.workers.dev/danh-muc.html) |
 | Crest Arctic Fresh | [Xem Arctic Fresh](https://web-kem-danh-rang.buithienductrung1707.workers.dev/chi-tiet-san-pham.html?id=6) |
 | Crest Brilliant Mint | [Xem Brilliant Mint](https://web-kem-danh-rang.buithienductrung1707.workers.dev/chi-tiet-san-pham.html?id=7) |
@@ -83,7 +82,7 @@ npm.cmd start
 
 Giao diện cửa hàng dùng tỷ lệ nội dung **125%** trên trang chủ, danh mục, chi tiết sản phẩm và khu vực tài khoản/giỏ hàng/đơn hàng. Footer và cửa sổ hỗ trợ được phóng tương ứng; nội dung tự xuống dòng theo chiều rộng màn hình. Header và thanh danh mục có bố cục riêng gọn hơn, các nút vẫn giữ vùng bấm tối thiểu 44px. Menu tài khoản và hiệu ứng thêm giỏ dùng tọa độ màn hình gốc để tiếp tục mở đúng vị trí. Thay đổi này chỉ áp dụng khi xem trên màn hình, không thay đổi tỷ lệ trang in đơn hàng hoặc trang quản trị.
 
-1. Bấm **Danh mục** trên menu để mở trang danh mục sản phẩm hoặc chọn trực tiếp tên danh mục trên thanh menu. Có **Kem đánh răng**, **Bàn chải đánh răng**, **Nước súc miệng**, **Chỉ nha khoa**, **Kẹo ngậm**, **Xịt thơm miệng**, **Thuốc tẩy trắng răng** và các danh mục được quản trị thêm sau này. Có thể tìm theo tên, mô tả, lọc mức giá, thương hiệu, còn hàng, yêu thích và sắp xếp. Ô tìm kiếm trên header tìm trong toàn bộ sản phẩm của các danh mục đang hiển thị.
+1. Bấm **Danh mục** trên menu để mở trang danh mục sản phẩm hoặc chọn trực tiếp tên danh mục trên thanh menu. Hiện US Buy chỉ hiển thị **Kem đánh răng**. Để mở lại một trong sáu danh mục đang ẩn, vào **Quản trị → Danh mục**, chọn danh mục, bật hiển thị và lưu. Lựa chọn này được giữ sau khi khởi động lại. Có thể tìm theo tên, mô tả, lọc mức giá, thương hiệu, còn hàng, yêu thích và sắp xếp. Ô tìm kiếm trên header tìm trong toàn bộ sản phẩm của các danh mục đang hiển thị.
 2. Bấm ảnh hoặc tên sản phẩm để mở trang chi tiết. Ảnh thu nhỏ nằm bên trái ảnh lớn trên máy tính. Rê chuột lên ảnh lớn để phóng to, dùng ảnh thu nhỏ hoặc mũi tên để chuyển ảnh. Xem mô tả, thông số, tình trạng hàng và đánh giá trước khi chọn số lượng. Dùng **Thêm vào giỏ** hoặc **Mua ngay** để tiếp tục mua hàng. Các thẻ sản phẩm ở trang chủ và danh mục có hàng sao dưới tên, một nút **Thêm vào giỏ** và thanh **Đã bán**; sản phẩm hết kho có nút **Hết hàng** bị vô hiệu hoá. Nút yêu thích chỉ xuất hiện ở trang chi tiết sản phẩm.
 3. Mở **Giỏ hàng** trong khu vực tài khoản. Chọn từng sản phẩm hoặc **Chọn tất cả**, điều chỉnh số lượng và kiểm tra tiền của các sản phẩm đã chọn. Dùng biểu tượng thùng rác để xóa riêng hoặc **Xóa đã chọn** để xóa nhiều sản phẩm.
 4. Bấm **Tạo đơn hàng** để mở bước xác nhận. Kiểm tra sản phẩm, địa chỉ nhận hàng, phương thức thanh toán và tổng tiền. Khách chưa đăng nhập điền thông tin nhận hàng ở bước này.

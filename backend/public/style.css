@@ -2687,7 +2687,7 @@ button.button-danger:disabled:hover {
     width: 48px;
     height: 48px;
     border-radius: 12px;
-    background: var(--header-search-background);
+    background: transparent;
     object-fit: contain;
   }
 

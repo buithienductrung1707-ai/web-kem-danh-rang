@@ -483,6 +483,16 @@ function initializeSchema() {
   `);
 
   require("./us-buy.cjs")(db);
+
+  // Apply the initial storefront selection once. Later admin edits take precedence.
+  const visibilityKey = "us-buy-toothpaste-only-v1";
+  if (!db.prepare("SELECT 1 FROM app_migrations WHERE key = ?").get(visibilityKey)) {
+    db.exec(`
+      UPDATE product_categories SET enabled = (id = 1), revision = revision + 1
+      WHERE enabled <> (id = 1);
+    `);
+    db.prepare("INSERT INTO app_migrations (key) VALUES (?)").run(visibilityKey);
+  }
 }
 
 try {
