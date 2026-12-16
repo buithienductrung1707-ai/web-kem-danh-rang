@@ -98,6 +98,7 @@
     get("reviews-average").textContent = value.count ? value.average.toFixed(1) : "—";
     renderStars(get("reviews-stars"), value.average);
     get("reviews-count").textContent = value.count ? "Dựa trên " + value.count + " đánh giá" : "Chưa có đánh giá";
+    document.getElementById("reviews")?.classList.toggle("is-empty", value.count === 0);
     get("reviews-customer-title").textContent = "Đánh giá từ khách hàng (" + value.count + ")";
     get("reviews-comment-count").textContent = "(" + value.commentCount + ")";
     for (const [rating, button] of ratingButtons) {

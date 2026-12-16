@@ -1521,7 +1521,9 @@ function renderProductCards(target, displayedProducts, singleFeatured = false) {
     ratingValue.setAttribute("aria-hidden", "true");
     ratingValue.textContent = ratingText;
     ratingLink.append(stars, ratingValue);
-    card.append(heading, ratingLink, price);
+    card.append(heading);
+    if (hasReviews) card.append(ratingLink);
+    card.append(price);
     if (product.description) {
       const details = document.createElement("details");
       const summary = document.createElement("summary");
@@ -1563,7 +1565,8 @@ function renderProductCards(target, displayedProducts, singleFeatured = false) {
     salesMeter.append(salesFill, flame, salesLabel);
     const actions = document.createElement("div");
     actions.className = "product-actions";
-    actions.append(salesMeter, addButton);
+    if (product.soldCount > 0) actions.append(salesMeter);
+    actions.append(addButton);
     card.append(actions);
     fragment.append(card);
   }
@@ -1610,13 +1613,16 @@ function renderCatalog() {
       ? categoryProducts.filter(product => product.soldCount > 0)
         .sort((a, b) => b.soldCount - a.soldCount || b.id - a.id)
       : section.kind === "latest" ? [...categoryProducts].sort((a, b) => b.id - a.id) : visibleProducts;
-    renderProductCards(section.list, ordered.slice(0, settings.limit));
+    const shown = ordered.slice(0, settings.limit);
+    section.shownKey = shown.map(product => product.id).sort((a, b) => a - b).join(",");
+    renderProductCards(section.list, shown);
     if (section.message) section.message.textContent = ordered.length ? ""
       : settings.mode === "manual" ? "Mục này đang được cập nhật sản phẩm."
       : section.kind === "best-selling" && categoryProducts.length > 0
         ? "Sản phẩm bán chạy sẽ xuất hiện khi có đơn hàng hoàn thành."
         : "Cửa hàng đang cập nhật sản phẩm. Bạn hãy quay lại sau.";
   }
+  hideRedundantHomeSections(categoryProducts.length > 0);
   if (homeProductSections.length > 0) productMessage.textContent = "";
   if (catalogResults) {
     if (categoryProducts.length === 0) catalogResults.textContent = window.ShopCategories?.isCategoryPage && !selectedCategory
@@ -1810,6 +1816,23 @@ function validateHomeProductSettings(items) {
     throw new Error("Cấu hình sản phẩm trang chủ chưa hợp lệ.");
   }
   return new Map(items.map(item => [item.key, item]));
+}
+
+// Hide home product sections that are empty or repeat the same products as a section above them.
+function hideRedundantHomeSections(hasProducts) {
+  const seen = new Set();
+  const sections = homeProductSections
+    .map(section => ({ section, band: section.list.closest("[data-home-product-section]") }))
+    .filter(entry => entry.band && homeProductSettings?.get(entry.section.kind)?.enabled)
+    .sort((a, b) => a.band.compareDocumentPosition(b.band) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+  for (const { section, band } of sections) {
+    const key = section.shownKey ?? "";
+    const redundant = hasProducts && (key === "" || seen.has(key));
+    band.hidden = redundant;
+    const divider = document.querySelector('[data-home-product-divider="' + section.kind + '"]');
+    if (divider) divider.hidden = redundant;
+    if (!redundant) seen.add(key);
+  }
 }
 
 function updateHomeProductPresentation() {

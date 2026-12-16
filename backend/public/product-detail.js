@@ -210,7 +210,7 @@
     get("detail-summary").textContent = product.description;
     get("detail-summary").hidden = !product.description.trim();
     const sold = metadata.soldCount;
-    get("detail-sold-count").hidden = !Number.isSafeInteger(sold) || sold < 0;
+    get("detail-sold-count").hidden = !Number.isSafeInteger(sold) || sold < 1;
     get("detail-sold-count").textContent = Number.isSafeInteger(sold) ? sold.toLocaleString("vi-VN") + " đã bán" : "";
     renderReviewSummary();
     renderFavorite();
@@ -228,6 +228,12 @@
     });
     get("detail-specifications").replaceChildren(...specifications);
     get("detail-specifications-card").hidden = specifications.length === 0;
+    const packaging = metadata.specifications.find(item => /quy\s*cách/i.test(item.label) && item.value.trim());
+    const priceUnit = document.getElementById("detail-price-unit");
+    if (priceUnit) {
+      priceUnit.textContent = packaging ? "Giá cho " + packaging.value.trim() : "";
+      priceUnit.hidden = !packaging;
+    }
     const categoryLink = get("detail-category-link");
     const hasCategory = typeof product.categoryName === "string" && product.categoryName.trim() !== "";
     get("detail-category-crumb").hidden = !hasCategory;

@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="hero-decorations.css">
     <link rel="stylesheet" href="shopping-guides.css">
     <link rel="stylesheet" href="storefront-scale.css">
+    <link rel="stylesheet" href="modern-refresh.css">
     <script src="catalog-categories.js" defer></script>
     <script src="shop-memory.js" defer></script>
     <script src="cart-feedback.js" defer></script>
@@ -89,10 +90,25 @@
     <main id="main-content" class="storefront">
       <div class="home-band" data-home-band="plain">
       <section class="home-intro home-band-inner" aria-labelledby="home-intro-title">
-        <h1 id="home-intro-title">Sản phẩm nha khoa <mark class="home-intro-highlight">số 1</mark> tại Mỹ</h1>
-        <div class="home-intro-description">
-          <p>Khám phá các mặt hàng nha khoa phù hợp với nhu cầu chăm sóc răng miệng hằng ngày.</p>
-          <p>Dễ dàng lựa chọn sản phẩm, đặt hàng và theo dõi đơn ngay trên website.</p>
+        <div class="home-intro-main">
+          <div class="home-intro-copy">
+            <p class="home-intro-eyebrow">Hàng Mỹ chính hãng</p>
+            <h1 id="home-intro-title">Sản phẩm nha khoa <mark class="home-intro-highlight">số 1</mark> tại Mỹ</h1>
+            <div class="home-intro-description">
+              <p>Khám phá các mặt hàng nha khoa phù hợp với nhu cầu chăm sóc răng miệng hằng ngày.</p>
+              <p>Dễ dàng lựa chọn sản phẩm, đặt hàng và theo dõi đơn ngay trên website.</p>
+            </div>
+            <div class="home-intro-actions">
+              <a class="button-link" href="/danh-muc.html?danh-muc=kem-danh-rang">Mua ngay <span aria-hidden="true">→</span></a>
+              <a class="button-link button-secondary" href="/coupon.html">Xem ưu đãi</a>
+            </div>
+          </div>
+          <div class="home-intro-visual" aria-hidden="true">
+            <img class="home-intro-photo home-intro-photo--back" src="/assets/us-buy/brilliant-2.png" width="1024" height="1024" alt="" decoding="async">
+            <img class="home-intro-photo home-intro-photo--side" src="/assets/us-buy/vibrant-2.png" width="1024" height="1024" alt="" decoding="async">
+            <img class="home-intro-photo home-intro-photo--front" src="/assets/us-buy/arctic-2.png" width="1024" height="1024" alt="" fetchpriority="high" decoding="async">
+            <span class="home-intro-badge"><strong>Crest 3D White</strong><span>4 hương vị bạc hà</span></span>
+          </div>
         </div>
         <section class="home-benefits" aria-labelledby="home-benefits-title">
           <h2 id="home-benefits-title" class="visually-hidden">Lợi ích khi mua sắm</h2>
@@ -381,7 +397,7 @@
       <section class="shopping-faq home-band-inner home-panel home-panel--help" aria-labelledby="shopping-faq-title">
         <div class="faq-heading">
           <h2 id="shopping-faq-title">Câu hỏi <span>thường gặp</span></h2>
-          <p>Chưa thấy câu hỏi của bạn? Gửi email về <a href="mailto:example@gmail.com">example@gmail.com</a>.</p>
+          <p>Chưa thấy câu hỏi của bạn? <a href="/cskh.html">Nhắn tin cho cửa hàng</a> tại trang chăm sóc khách hàng.</p>
         </div>
         <div class="faq-list">
           <details name="shopping-faq" open>
@@ -402,7 +418,7 @@
           </details>
           <details name="shopping-faq">
             <summary>Tôi có thể liên hệ hỗ trợ ở đâu?</summary>
-            <p>Mở cửa sổ chăm sóc khách hàng ở góc phải màn hình hoặc gửi email tới <a href="mailto:example@gmail.com">example@gmail.com</a>. Khi cần hỗ trợ về một đơn đã đặt, hãy cung cấp mã đơn để cửa hàng dễ kiểm tra.</p>
+            <p>Mở cửa sổ chăm sóc khách hàng ở góc phải màn hình hoặc vào trang <a href="/cskh.html">Chăm sóc khách hàng</a>. Khi cần hỗ trợ về một đơn đã đặt, hãy cung cấp mã đơn để cửa hàng dễ kiểm tra.</p>
           </details>
         </div>
       </section>
@@ -429,7 +445,7 @@
     <footer class="site-footer store-footer">
       <div class="site-footer-inner">
         <div class="footer-brand">
-          <a class="brand-name" href="/">US Buy</a>
+          <a class="brand-name footer-brand-link" href="/"><img src="/assets/shop-logo.png" width="44" height="44" alt="">US Buy</a>
           <p>Lựa chọn kem đánh răng cho nhu cầu chăm sóc răng miệng hằng ngày.</p>
         </div>
         <section class="footer-column" aria-labelledby="footer-shop-title">

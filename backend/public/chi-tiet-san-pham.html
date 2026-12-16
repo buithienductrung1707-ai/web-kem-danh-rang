@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="product-reviews.css">
     <link rel="stylesheet" href="favorite-buttons.css">
     <link rel="stylesheet" href="storefront-scale.css">
+    <link rel="stylesheet" href="modern-refresh.css">
     <meta name="description" content="Xem thông tin sản phẩm chăm sóc răng miệng, giá bán và số lượng hiện có tại cửa hàng.">
     <script src="catalog-categories.js" defer></script>
     <script src="shop-memory.js" defer></script>
@@ -175,6 +176,7 @@
             <div class="detail-price-card">
               <span class="visually-hidden">Giá sản phẩm</span>
               <strong id="detail-price"></strong>
+              <span id="detail-price-unit" class="detail-price-unit" hidden></span>
               <p id="detail-stock"></p>
             </div>
             <form id="detail-purchase-form">
@@ -258,7 +260,7 @@
     <footer class="site-footer store-footer">
       <div class="site-footer-inner">
         <div class="footer-brand">
-          <a class="brand-name" href="/">US Buy</a>
+          <a class="brand-name footer-brand-link" href="/"><img src="/assets/shop-logo.png" width="44" height="44" alt="">US Buy</a>
           <p>Lựa chọn kem đánh răng cho nhu cầu chăm sóc răng miệng hằng ngày.</p>
         </div>
         <section class="footer-column" aria-labelledby="footer-shop-title">

@@ -1,0 +1,625 @@
+/*
+ * Modern refresh: loaded last on storefront pages.
+ * One brand color family, quieter section headings, a product-led home hero,
+ * compact mobile header and product page, and tidier cards and footer.
+ */
+@media screen {
+  :root {
+    --refresh-ink: #0d3b35;
+    --refresh-accent: #0f766e;
+    --refresh-accent-soft: #e6f4ef;
+    --refresh-warm: #f6b73c;
+    --refresh-heading-font: "Segoe UI Variable Display", "Segoe UI Variable", "Inter", "Segoe UI", system-ui, sans-serif;
+  }
+
+  [data-theme="dark"] {
+    --refresh-ink: #d8f3ea;
+    --refresh-accent-soft: color-mix(in srgb, var(--primary) 18%, var(--surface));
+  }
+
+  /* ---------- 6. One color family for headings and section accents ---------- */
+  .home-page [data-home-product-section] .home-panel--products,
+  .home-page .home-panel,
+  .home-page .shopping-faq.home-panel--help {
+    --home-section-accent: var(--refresh-accent);
+    --home-heading-color: var(--refresh-ink);
+  }
+
+  .home-page .home-panel--products,
+  .home-page #best-selling-products,
+  .home-page #latest-products {
+    --section-banner-base: #edf9f1;
+    --section-banner-ink: #173f39;
+    --section-banner-muted: #3f665f;
+    --section-banner-accent: #075d50;
+  }
+
+  [data-theme="dark"] .home-page :is(.home-panel--products, #best-selling-products, #latest-products) {
+    --section-banner-base: #12302b;
+    --section-banner-ink: #e2f6ef;
+    --section-banner-muted: #b5d3ca;
+    --section-banner-accent: #8fe5cf;
+  }
+
+  .home-page :is(.home-panel, .featured-categories, .shopping-faq) h2,
+  .home-page .shopping-guide-heading h2 {
+    color: var(--refresh-ink);
+    font-family: var(--refresh-heading-font);
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    text-transform: none;
+  }
+
+  .home-page :is(.home-panel, .shopping-faq, .shopping-guide-heading) h2 span {
+    color: var(--refresh-accent);
+  }
+
+  .home-page .home-section-kicker,
+  .home-page .shopping-guide-kicker {
+    color: var(--refresh-accent);
+    letter-spacing: 0.08em;
+  }
+
+  .home-page .home-benefit-item {
+    --home-benefit-accent: var(--refresh-accent);
+  }
+
+  /* Every ad slide uses the brand green instead of switching to blue or red. */
+  .home-page #hero-carousel[data-hero-style] {
+    --hero-decor-accent: var(--primary-dark);
+    --hero-decor-tint: color-mix(in srgb, var(--primary) 9%, var(--surface));
+    --hero-decor-line: color-mix(in srgb, var(--primary) 25%, var(--line));
+  }
+
+  .catalog-page #catalog-title,
+  .catalog-page #category-title {
+    background: none;
+    color: var(--refresh-ink);
+    -webkit-text-fill-color: currentColor;
+  }
+
+  /* ---------- 2. Product-led home hero ---------- */
+  .home-page .home-intro {
+    padding: clamp(28px, 4vw, 56px) 0 clamp(20px, 3vw, 32px);
+    text-align: left;
+  }
+
+  .home-page .home-intro-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 72px);
+  }
+
+  .home-page .home-intro-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 18px;
+    padding: 6px 14px;
+    border: 1px solid color-mix(in srgb, var(--refresh-accent) 22%, var(--surface));
+    border-radius: 999px;
+    background: var(--refresh-accent-soft);
+    color: var(--refresh-accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .home-page .home-intro-eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--refresh-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--refresh-accent) 18%, transparent);
+  }
+
+  .home-page .home-intro h1 {
+    max-width: 14ch;
+    margin: 0;
+    color: var(--refresh-ink);
+    font-size: clamp(34px, 3.6vw, 56px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+  }
+
+  .home-page .home-intro-description {
+    max-width: 46ch;
+    margin: 22px 0 0;
+    font-size: clamp(15px, 1.3vw, 18px);
+    line-height: 1.7;
+  }
+
+  .home-page .home-intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .home-page .home-intro-actions .button-link {
+    min-width: 150px;
+    border-radius: 999px;
+  }
+
+  .home-page .home-intro-visual {
+    position: relative;
+    aspect-ratio: 1 / 0.86;
+    min-width: 0;
+    isolation: isolate;
+  }
+
+  .home-page .home-intro-visual::before {
+    content: "";
+    position: absolute;
+    inset: 8% 4% 2% 8%;
+    z-index: -1;
+    border-radius: 42% 58% 52% 48% / 52% 44% 56% 48%;
+    background: radial-gradient(circle at 30% 25%, #d9f3e8, #bfe6d6 55%, #a7dcc8);
+  }
+
+  [data-theme="dark"] .home-page .home-intro-visual::before {
+    background: radial-gradient(circle at 30% 25%, #1d4d44, #163d36 60%, #12312b);
+  }
+
+  .home-page .home-intro-photo {
+    position: absolute;
+    width: 58%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 6px solid var(--surface);
+    border-radius: 26px;
+    box-shadow: 0 24px 48px rgba(13, 59, 53, 0.18);
+  }
+
+  .home-page .home-intro-photo--back {
+    top: 0;
+    left: 6%;
+    width: 44%;
+    transform: rotate(-7deg);
+  }
+
+  .home-page .home-intro-photo--side {
+    top: 6%;
+    right: 2%;
+    width: 42%;
+    transform: rotate(6deg);
+  }
+
+  .home-page .home-intro-photo--front {
+    bottom: 0;
+    left: 25%;
+    z-index: 1;
+  }
+
+  .home-page .home-intro-badge {
+    position: absolute;
+    bottom: 10%;
+    left: 0;
+    z-index: 2;
+    display: grid;
+    gap: 2px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 14px 30px rgba(13, 59, 53, 0.14);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .home-page .home-intro-badge strong {
+    color: var(--refresh-ink);
+    font-size: 15px;
+  }
+
+  /* Benefits become a compact strip under the hero. */
+  .home-page .home-benefits {
+    margin-top: clamp(32px, 4vw, 52px);
+    padding: 20px clamp(16px, 2vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .home-page .home-benefits-grid {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px 24px;
+  }
+
+  .home-page .home-benefit-item {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: center;
+    gap: 2px 12px;
+    text-align: left;
+  }
+
+  .home-page .home-benefit-icon {
+    grid-row: span 2;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    box-shadow: none;
+  }
+
+  .home-page .home-benefit-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .home-page .home-benefit-item h3 {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  .home-page .home-benefit-item p {
+    max-width: none;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* ---------- 1. Fewer, shorter home sections ---------- */
+  /* With a single category the "featured categories" band only repeats the menu. */
+  .home-page .home-band--categories:has(.featured-category-card:only-child),
+  .home-page .home-section-divider:has(+ .home-band--categories .featured-category-card:only-child) {
+    display: none;
+  }
+
+  .home-page .home-section-chips {
+    display: none;
+  }
+
+  /* ---------- 3. Hide empty placeholders ---------- */
+  .home-page .shopping-guide-media:has(> .shopping-guide-placeholder) {
+    display: none;
+  }
+
+  .home-page .shopping-guide {
+    gap: 18px;
+  }
+
+  /* ---------- 7. Product cards ---------- */
+  .storefront-page .product {
+    border-radius: 18px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .storefront-page .product:hover {
+    border-color: color-mix(in srgb, var(--refresh-accent) 28%, var(--line));
+    box-shadow: 0 18px 36px rgba(13, 59, 53, 0.1);
+    transform: translateY(-3px);
+  }
+
+  .storefront-page .product-image-link {
+    overflow: hidden;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--refresh-accent-soft), var(--soft));
+  }
+
+  .storefront-page .product-image {
+    transition: transform 0.35s ease;
+  }
+
+  .storefront-page .product:hover .product-image {
+    transform: scale(1.04);
+  }
+
+  .storefront-page .product h3 {
+    display: -webkit-box;
+    min-height: calc(2 * 1.4em);
+    overflow: hidden;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .storefront-page .product h3 .product-title-link {
+    display: inline;
+    min-height: 0;
+  }
+
+  .storefront-page .product .price {
+    margin-top: auto;
+    color: var(--refresh-ink);
+    font-weight: 800;
+  }
+
+  .storefront-page .product-actions > button {
+    border-radius: 999px;
+  }
+
+  /* ---------- 8. Product page details ---------- */
+  .detail-price-card .detail-price-unit {
+    display: block;
+    margin-top: 2px;
+    color: #cdeee3;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .product-reviews.is-empty .reviews-distribution,
+  .product-reviews.is-empty .reviews-filters,
+  .product-reviews.is-empty #reviews-average {
+    display: none;
+  }
+
+  .product-reviews.is-empty .reviews-overview {
+    display: flex;
+    grid-template-columns: none;
+    align-items: center;
+    min-height: 0;
+    padding: 14px 18px;
+  }
+
+  .product-reviews.is-empty .reviews-score {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .product-reviews.is-empty .reviews-score p {
+    margin: 0;
+  }
+
+  /* ---------- 9. Footer ---------- */
+  .store-footer .footer-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .store-footer .footer-brand-link img {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .store-footer .footer-bottom {
+    padding-right: 96px;
+  }
+
+  /* ---------- 10. Compact catalog intro ---------- */
+  .catalog-page .catalog-discovery-heading {
+    grid-template-columns: minmax(0, 1fr) minmax(120px, 0.25fr);
+    margin-bottom: 20px;
+    padding: clamp(20px, 2.6vw, 30px) clamp(22px, 3vw, 36px);
+  }
+
+  .catalog-page #catalog-title,
+  .catalog-page #category-title {
+    font-size: clamp(30px, 3.4vw, 44px);
+  }
+
+  .catalog-page .catalog-discovery-heading :is(svg, .catalog-discovery-art) {
+    max-height: 140px;
+  }
+}
+
+/* ---------- Tablet and below ---------- */
+@media screen and (max-width: 900px) {
+  .home-page .home-intro-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-page .home-intro-visual {
+    width: min(100%, 520px);
+    margin-inline: auto;
+  }
+
+  .home-page .home-benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 4 & 5. Phones ---------- */
+@media screen and (max-width: 650px) {
+  body:is(.storefront-page, .cart-page, .tracking-page, .account-page) {
+    --storefront-content-scale: 1.08;
+  }
+
+  .home-page .home-band-inner {
+    --home-content-gutter: 16px;
+  }
+
+  body.home-page.storefront-page > main.storefront {
+    --home-content-gutter: 16px;
+  }
+
+  .home-page .home-intro {
+    padding-top: 20px;
+  }
+
+  .storefront-page .product h3,
+  .home-page .home-panel .product h3 {
+    font-size: 14px;
+  }
+
+  .storefront-page .product .price,
+  .home-page .home-panel .product .price {
+    font-size: 18px;
+  }
+
+  .home-page .home-intro h1 {
+    font-size: clamp(34px, 10vw, 44px);
+  }
+
+  .home-page .home-intro-actions .button-link {
+    flex: 1 1 140px;
+  }
+
+  .home-page .home-benefits {
+    padding: 14px;
+  }
+
+  .home-page .home-benefits-grid {
+    gap: 14px 12px;
+  }
+
+  .home-page .home-benefit-item {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 0 8px;
+  }
+
+  .home-page .home-benefit-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .home-page .home-benefit-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .home-page .home-benefit-item h3 {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .home-page .home-benefit-item p {
+    display: none;
+  }
+
+  /* Header: store links on one scrollable row, with shorter controls. */
+  .commerce-header .catalog-nav-inner,
+  .commerce-header .catalog-nav-inner.has-category-shortcuts {
+    flex-wrap: nowrap;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .commerce-header .catalog-nav-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .commerce-header .catalog-nav-inner > *,
+  .commerce-header .catalog-category-shortcuts {
+    flex: 0 0 auto;
+  }
+
+  .commerce-header .catalog-category-shortcuts {
+    display: flex;
+    flex-wrap: nowrap;
+    order: 0;
+    width: auto;
+  }
+
+  body .site-header.commerce-header .catalog-nav .catalog-nav-link,
+  body .site-header.commerce-header .catalog-nav .catalog-nav-products > .catalog-nav-toggle {
+    min-height: 36px;
+    padding-block: 6px;
+    font-size: 13px;
+  }
+
+  .commerce-header .catalog-nav-inner {
+    padding-block: 2px;
+  }
+
+  .commerce-header .header-search input,
+  .commerce-header .header-search-button {
+    min-height: 40px;
+  }
+
+  /* Product page: full-width photo with thumbnails underneath. */
+  .detail-media-column .detail-gallery {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .detail-media-column .detail-main-media {
+    width: 100%;
+  }
+
+  .detail-media-column .detail-thumbnails {
+    flex-direction: row;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+
+  .detail-media-column .detail-thumbnails button {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+  }
+
+  /* Product page: keep the purchase buttons in reach at the bottom of the screen. */
+  .product-detail-page .detail-purchase-actions {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 10px;
+    margin: 0;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    box-shadow: 0 -10px 30px rgba(13, 59, 53, 0.08);
+    backdrop-filter: blur(10px);
+  }
+
+  .product-detail-page .detail-purchase-actions > button {
+    min-height: 46px;
+    margin: 0;
+    padding-inline: 10px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .product-detail-page .detail-purchase-actions > button :is(svg, span) {
+    display: none;
+  }
+
+  .product-detail-page .support-chat-bubble {
+    bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+
+  .product-detail-page > .store-footer {
+    padding-bottom: 72px;
+  }
+
+  .catalog-page .catalog-discovery-heading {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+  }
+
+  .catalog-page .catalog-discovery-heading > :not(.catalog-discovery-copy) {
+    display: none;
+  }
+
+  .store-footer .footer-bottom {
+    padding-right: 84px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storefront-page .product,
+  .storefront-page .product-image {
+    transition: none;
+  }
+
+  .storefront-page .product:hover,
+  .storefront-page .product:hover .product-image {
+    transform: none;
+  }
+}
